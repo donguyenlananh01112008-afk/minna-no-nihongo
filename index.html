@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8e8ef">
+<meta name="description" content="Phòng ôn thi Minna no Nihongo I bài 1–25">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>にほんご Study Room</title>
+<style>
+:root{--pink:#c16d91;--pink2:#f8e8ef;--cream:#fffaf6;--ink:#493944;--muted:#8b7882;--line:#f0dce5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff8fb,#fffaf6 55%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:22px 18px 18px;background:linear-gradient(135deg,#f8e8ef,#fff4e9);border-bottom:1px solid var(--line)}
+.wrap{max-width:850px;margin:auto;padding:0 15px}h1{font-size:27px;line-height:1.15;margin:7px 0;color:#a9577d}h2{font-size:20px;margin:8px 0 12px}h3{font-size:17px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}.pill{display:inline-block;background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:99px;color:#a9577d;font-size:12px;font-weight:700}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 0;position:sticky;top:0;background:#fffaf6ee;backdrop-filter:blur(10px);z-index:4}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 13px;color:var(--ink);font-weight:650}
+nav button.active,.primary{background:var(--pink);color:white;border-color:var(--pink)}
+main{padding:14px 0 38px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 20px #9d64700c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#fff;border:1px solid var(--line);padding:13px;border-radius:15px}.stat b{display:block;font-size:23px;color:var(--pink)}
+button,select,input{font:inherit}button{cursor:pointer}.btn{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 13px;color:var(--ink);font-weight:650}.primary{width:100%;padding:12px;border-radius:13px;border:0;font-weight:750}
+select{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}
+.lessonrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f6edf1;cursor:pointer}.num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--pink2);color:#a9577d;font-weight:750;flex:none}
+.tag{font-size:11px;color:#a9577d;background:#fff1f6;border-radius:8px;padding:3px 7px}.muted{color:var(--muted)}.question{padding:14px 0;border-bottom:1px solid var(--line)}.option{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}.option.selected{border-color:var(--pink);background:#fff3f7}.feedback{background:#fff5f8;border-radius:10px;padding:10px;margin-top:8px;font-size:14px}
+.progress{height:9px;background:#f5e8ee;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--pink);width:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}header{padding:30px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="pill">FINAL EXAM · 2027</span>
+<h1>にほんご Study Room 🌸</h1>
+<div>MINNA NO NIHONGO I · BÀI 01–25</div>
+<p class="sub">Phòng ôn thi cuối kỳ cá nhân · 05/01 và 06/01/2027</p>
+</div></header>
+<div class="wrap">
+<nav id="nav">
+<button data-page="home" class="active">Tổng quan</button><button data-page="lessons">25 bài học</button><button data-page="practice">Luyện tập</button><button data-page="exam">Đề thi thử</button><button data-page="plan">Tiến độ</button>
+</nav>
+<main id="app"></main>
+<footer>がんばりましょう！ 🌷<br>Dữ liệu tiến độ được lưu trên thiết bị này.</footer>
+</div>
+<script>
+const lessons=[
+["Giới thiệu bản thân","N1 は N2 です。N1 は N2 じゃありません。","です・じゃありません・か・も","わたし (tôi), がくせい (học sinh), せんせい (giáo viên), かいしゃいん (nhân viên công ty)"],
+["Đồ vật và sở hữu","これは N です。これは N の N です。","これ・それ・あれ・この・その・あの","ほん (sách), じしょ (từ điển), かさ (ô), かばん (cặp/túi)"],
+["Địa điểm","ここは N です。N はどこですか。","ここ・そこ・あそこ・どこ","きょうしつ (phòng học), しょくどう (nhà ăn), うけつけ (quầy lễ tân)"],
+["Thời gian","今 ～時 ～分です。Vます。","から・まで・に・毎日","いま (bây giờ), きょう (hôm nay), あした (ngày mai), まいにち (hằng ngày)"],
+["Đi lại","場所へ 行きます。","へ・で・と・から・まで","いきます (đi), きます (đến), かえります (về), でんしゃ (tàu điện)"],
+["Hoạt động hằng ngày","Nを Vます。場所で Vます。","を・で・ませんか・ましょう","たべます (ăn), のみます (uống), みます (xem), ききます (nghe)"],
+["Phương tiện và cho nhận","Nで Vます。Nを あげます。","で・に・から・あげます・もらいます","はし (đũa), はさみ (kéo), プレゼント (quà)"],
+["Tính từ","Nは Aです。Nは Aくないです。","い形容詞・な形容詞・とても・あまり","おおきい (to), ちいさい (nhỏ), きれい (đẹp/sạch), しずか (yên tĩnh)"],
+["Sở thích và khả năng","Nが 好きです。Nが わかります。","が・から・どうして","すき (thích), きらい (ghét), じょうず (giỏi), へた (kém)"],
+["Vị trí và tồn tại","Nに Nがあります／います。","あります・います・上・下・隣・前・後ろ","つくえ (bàn), いす (ghế), ねこ (mèo), いぬ (chó)"],
+["Số lượng","Nが ～あります。期間に ～回。","助数詞・ぐらい・だけ・どのくらい","ひとつ (một cái), ふたつ (hai cái), ～人 (người), ～枚 (tờ/vật mỏng)"],
+["So sánh","Aより Bのほうが～。","より・ほうが・いちばん・どちら","いちばん (nhất), どちら (cái nào/trong hai), ずっと (hơn hẳn)"],
+["Mong muốn","Nが ほしいです。Vたいです。","ほしい・たい・に行きます","ほしい (muốn có), かいます (mua), あそびます (chơi), およぎます (bơi)"],
+["Thể て","Vてください。Vています。","て形・てください・ています・ましょうか","あけます (mở), しめます (đóng), まちます (đợi), つかいます (dùng)"],
+["Cho phép và cấm đoán","Vてもいいです。Vてはいけません。","てもいい・てはいけない","すわります (ngồi), たちます (đứng), はいります (vào)"],
+["Nối hành động","Vて、Vて、それから～。","て形 nối câu・くて・で・が","のります (lên xe), おります (xuống xe), のりかえます (đổi tuyến)"],
+["Thể ない","Vないでください。Vなければなりません。","ない形・ないでください・なければなりません","わすれます (quên), はらいます (trả tiền), かえします (trả lại)"],
+["Thể từ điển","Vることができます。趣味は Vることです。","辞書形・ことができます・まえに","うんてんします (lái xe), あつめます (sưu tập), うたいます (hát)"],
+["Thể た và kinh nghiệm","Vたことがあります。Vたり Vたりします。","た形・ことがあります・たり～たり","のぼります (leo), とまります (trọ), そうじします (dọn dẹp)"],
+["Thể thông thường","普通形で話します。","普通形・と思います・と言います","おもいます (nghĩ), いいます (nói), しります (biết)"],
+["Ý kiến","～と思います。～と言いました。","と思います・でしょう・と言いました","たぶん (có lẽ), きっと (chắc chắn), ほんとうに (thật sự)"],
+["Bổ nghĩa danh từ","私が買った本です。","普通形＋名詞","ひと (người), もの (đồ vật), ところ (nơi chốn)"],
+["Khi và điều kiện","Vるとき／Vたとき。～と。","とき・と・thời điểm hành động","わかい (trẻ), くらい (tối), あかるい (sáng)"],
+["Cho và nhận hành động","Vてあげます／もらいます／くれます。","てあげる・てもらう・てくれる","おしえます (dạy), なおします (sửa), つれていきます (dẫn đi)"],
+["Điều kiện và nhượng bộ","Vたら～。Vても～。","たら・ても・もし・いくら","もし (nếu), いくら (dù bao nhiêu), だめ (không được)"]
+];
+const questions=[
+["わたしは がくせい（　）。",["です","ます","でしたか","あります"],0,"Danh từ + です dùng để giới thiệu hoặc xác định thân phận."],
+["これは だれ（　）かばんですか。",["は","の","を","に"],1,"だれの = của ai. の biểu thị sở hữu."],
+["まいにち 7じ（　）おきます。",["を","で","に","へ"],2,"に chỉ thời điểm cụ thể."],
+["スーパー（　）パンを かいます。",["で","に","へ","と"],0,"で chỉ địa điểm diễn ra hành động."],
+["ここで しゃしんを とっても（　）ですか。",["いい","いけない","ない","たい"],0,"Vてもいいですか dùng để xin phép."],
+["にほんへ いったことが（　）。",["います","あります","です","します"],1,"Vたことがあります diễn tả kinh nghiệm."],
+["あした あめが ふる（　）おもいます。",["を","に","と","で"],2,"～と思います dùng để nêu ý kiến."],
+["ごはんを たべ（　）、べんきょうします。",["てから","ても","たり","ないで"],0,"Vてから: sau khi làm việc thứ nhất."]
+];
+let page="home", selected={}, submitted=false, examMode=false;
+let done=JSON.parse(localStorage.getItem("doneLessons")||"[]");
+let scores=JSON.parse(localStorage.getItem("scores")||"[]");
+const app=document.getElementById("app");
+function nav(p){page=p;submitted=false;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>nav(b.dataset.page));
+function render(){
+ if(page==="home"){app.innerHTML=`<section class="card"><span class="pill">CHÀO MỪNG BẠN</span><h2>Hôm nay mình cùng ôn tiếng Nhật nhé 🌸</h2><p class="muted">Ôn tập đủ 25 bài Minna no Nihongo I, kết hợp học kiến thức và luyện đề.</p><div class="progress"><span style="width:${done.length/25*100}%"></span></div><p class="sub">${done.length}/25 bài đã đánh dấu hoàn thành</p><button class="primary" onclick="nav('lessons')">Tiếp tục ôn tập</button></section><div class="grid"><div class="stat"><b>25</b><span class="sub">Bài học</span></div><div class="stat"><b>2</b><span class="sub">Ngày thi</span></div><div class="stat"><b>${scores.length}</b><span class="sub">Lượt làm bài</span></div><div class="stat"><b>${scores.length?Math.max(...scores):'—'}</b><span class="sub">Điểm cao nhất /10</span></div></div><section class="card"><h3>Phạm vi ôn thi</h3><p>① Từ vựng & Kanji<br>② Ngữ pháp & trợ từ<br>③ Chia động từ, tính từ<br>④ Đọc hiểu & dịch câu<br>⑤ Nghe hiểu và viết<br>⑥ Đề thi tổng hợp</p><p class="sub">Lưu ý: phần nghe trong gói này là khu vực luyện theo tài liệu âm thanh bạn cung cấp; chưa tích hợp audio của sách.</p></section>`}
+ if(page==="lessons"){app.innerHTML=`<section class="card"><h2>25 bài học tổng hợp</h2><p class="sub">Chọn bài để xem trọng tâm và đánh dấu sau khi ôn xong.</p>${lessons.map((l,i)=>`<div class="lessonrow" onclick="openLesson(${i})"><span class="num">${i+1}</span><div style="flex:1"><b>Bài ${i+1}: ${l[0]}</b><div class="sub">${l[1]}</div></div><span>${done.includes(i+1)?'✅':'›'}</span></div>`).join("")}</section>`}
+ if(page==="practice"||page==="exam"){examMode=page==="exam";app.innerHTML=`<section class="card"><span class="pill">${examMode?'ĐỀ THI THỬ':'LUYỆN TẬP'}</span><h2>${examMode?'Bài kiểm tra tổng hợp mẫu':'Trắc nghiệm ngữ pháp'}</h2><p class="sub">${examMode?'Thử sức với 8 câu mẫu. Đề đầy đủ nên bổ sung phần nghe, đọc và viết theo đề cương của lớp.':'Chọn đáp án đúng. Nộp bài để xem điểm và giải thích.'}</p><div id="quiz">${questions.map((q,i)=>`<div class="question"><b>Câu ${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button class="option ${selected[i]===j?'selected':''}" onclick="choose(${i},${j})">${'ABCD'[j]}. ${o}</button>`).join("")}<div id="fb${i}"></div></div>`).join("")}</div><button class="primary" onclick="submitQuiz()">Nộp bài và chấm điểm</button><div id="result"></div></section>`}
+ if(page==="plan"){app.innerHTML=`<section class="card"><h2>Lộ trình ôn thi</h2><p><b>Chặng 1:</b> Bài 1–5 · danh từ, thời gian, địa điểm, trợ từ.</p><p><b>Chặng 2:</b> Bài 6–10 · động từ, tính từ, tồn tại.</p><p><b>Chặng 3:</b> Bài 11–15 · số lượng, so sánh, thể て.</p><p><b>Chặng 4:</b> Bài 16–20 · thể ない, từ điển, た, thông thường.</p><p><b>Chặng 5:</b> Bài 21–25 · ý kiến, bổ nghĩa, điều kiện, cho nhận.</p><h3>Đánh dấu nội dung đã ôn</h3>${["Từ vựng bài 1–25","Ngữ pháp bài 1–25","Kanji","Trợ từ và chia động từ","Đọc hiểu và dịch","Nghe hiểu","Làm đề thi thử"].map((x,i)=>`<label style="display:block;padding:8px 0"><input type="checkbox" ${localStorage.getItem("check"+i)==="1"?"checked":""} onchange="localStorage.setItem('check${i}',this.checked?'1':'0')"> ${x}</label>`).join("")}</section>`}
+}
+function openLesson(i){const l=lessons[i];app.innerHTML=`<section class="card"><button class="btn" onclick="nav('lessons')">← Danh sách bài</button><span class="pill">第${i+1}課</span><h2>Bài ${i+1}: ${l[0]}</h2><h3>Trọng tâm ngữ pháp</h3><p>${l[1]}</p><h3>Mẫu câu / cấu trúc</h3><p>${l[2]}</p><h3>Từ vựng gợi nhớ</h3><p>${l[3]}</p><p class="sub">Đây là bản tóm tắt định hướng ôn tập; hãy đối chiếu với nội dung bài và từ vựng trong sách/giáo viên phát.</p><button class="primary" onclick="markDone(${i+1})">${done.includes(i+1)?'Đã hoàn thành ✓':'Đánh dấu đã ôn xong'}</button></section>`}
+function markDone(n){if(!done.includes(n))done.push(n);localStorage.setItem("doneLessons",JSON.stringify(done));openLesson(n-1)}
+function choose(i,j){if(submitted)return;selected[i]=j;render()}
+function submitQuiz(){if(Object.keys(selected).length<questions.length){document.getElementById("result").innerHTML='<p class="feedback">Bạn hãy trả lời đủ 8 câu trước khi nộp nhé.</p>';return}submitted=true;let correct=0;questions.forEach((q,i)=>{let ok=selected[i]===q[2];if(ok)correct++;document.getElementById("fb"+i).innerHTML=`<div class="feedback">${ok?'✅ Chính xác':'❌ Đáp án đúng: '+q[1][q[2]]}<br>${q[3]}</div>`});let score=Math.round(correct/questions.length*100)/10;scores.push(score);localStorage.setItem("scores",JSON.stringify(scores));document.getElementById("result").innerHTML=`<div class="feedback"><h2>Kết quả: ${score}/10</h2>${correct}/${questions.length} câu đúng. ${score>=8?'Làm tốt lắm!': 'Hãy xem lại phần giải thích và thử lại nhé.'}<br><button class="btn" onclick="selected={};submitted=false;render()">Làm lại</button></div>`;document.querySelectorAll(".option").forEach(b=>b.disabled=true)}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
